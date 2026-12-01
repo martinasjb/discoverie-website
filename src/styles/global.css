@@ -1,6 +1,10 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource/poppins/300.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
 
 /* Dark mode follows a `.dark` class on <html> (set from system preference / toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -9,20 +13,20 @@
    Colours, type scale and spacing live here; Tailwind generates
    utilities from them (bg-sand, text-ink, font-display, text-display-xl …). */
 @theme {
-  /* Palette */
-  --color-ink: #121a2c;          /* deep navy base */
-  --color-ink-soft: #1d2840;
-  --color-ink-muted: #4a5568;
-  --color-sand: #f6f0e6;          /* warm cream background */
-  --color-sand-deep: #ece2d0;
-  --color-paper: #fffcf7;
-  --color-terracotta: #b4532a;    /* accent — AA on sand & white */
-  --color-terracotta-light: #e0835a; /* accent on dark backgrounds */
-  --color-line: #d9cdb8;
+  /* Palette — taken from the Discoverie logo artwork */
+  --color-ink: #1c344c;          /* logo navy (exact, from the original artwork) */
+  --color-ink-soft: #2a4660;
+  --color-ink-muted: #4d5b69;
+  --color-sand: #faf6f1;          /* soft warm white */
+  --color-sand-deep: #f1e9e0;
+  --color-paper: #ffffff;
+  --color-brown: #8a6249;         /* the badge ring — AA as text on sand & white */
+  --color-brown-light: #d2a98d;   /* accent on dark backgrounds */
+  --color-line: #e6dbd0;
 
   /* Type */
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --text-eyebrow: 0.75rem;
   --text-eyebrow--letter-spacing: 0.18em;
@@ -55,17 +59,17 @@
   --surface: var(--color-paper);
   --fg: var(--color-ink);
   --fg-muted: var(--color-ink-muted);
-  --accent: var(--color-terracotta);
+  --accent: var(--color-brown);
   --border: var(--color-line);
   color-scheme: light;
 }
 .dark {
-  --bg: #0d1322;
-  --surface: #151d31;
-  --fg: #f3ece0;
-  --fg-muted: #b9b2a6;
-  --accent: var(--color-terracotta-light);
-  --border: #2a3550;
+  --bg: #122130;
+  --surface: #1a2c3e;
+  --fg: #f5efe8;
+  --fg-muted: #b8b0a7;
+  --accent: var(--color-brown-light);
+  --border: #2c4258;
   color-scheme: dark;
 }
 
@@ -85,12 +89,13 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  body { font-family: var(--font-sans); }
+  body { font-family: var(--font-sans); font-weight: 400; }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-optical-sizing: auto;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
+    line-height: 1.05;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -111,6 +116,7 @@
     padding-inline: var(--spacing-gutter);
   }
   .eyebrow {
+    font-family: var(--font-sans);
     font-size: var(--text-eyebrow);
     letter-spacing: var(--text-eyebrow--letter-spacing);
     text-transform: uppercase;
@@ -130,11 +136,17 @@
     transition: transform 0.3s var(--ease-editorial), background-color 0.2s, color 0.2s, border-color 0.2s;
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: var(--color-terracotta); color: #fff; }
-  .btn-primary:hover { background: #9a4521; }
+  .btn-primary { background: var(--color-brown); color: #fff; }
+  .btn-primary:hover { background: #73503b; }
   .btn-ghost { border: 1.5px solid currentColor; }
   .btn-ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
   .btn-light { background: #fff; color: var(--color-ink); }
+  /* Spaced serif capitals, like the place names on the Instagram reel covers */
+  .title-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+  }
   .link-underline {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
     transition: background-size 0.4s var(--ease-editorial);

@@ -34,7 +34,7 @@ const H = headingLevel;
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
       <div class="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/85">{d.country} · {REGIONS[d.region].replace(' Europe', '')}</p>
-        <H class:list={['mt-1.5 font-display', size === 'large' ? 'text-3xl md:text-4xl' : 'text-2xl md:text-[1.75rem]']} transition:name={`title-${entry.id}`}>{d.name}</H>
+        <H class:list={['title-caps mt-1.5 font-display', size === 'large' ? 'text-3xl md:text-4xl' : 'text-2xl md:text-[1.75rem]']} transition:name={`title-${entry.id}`}>{d.name}</H>
       </div>
     </Media>
   </a>

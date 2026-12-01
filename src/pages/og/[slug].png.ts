@@ -42,10 +42,13 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown) => 
 
 export const GET: APIRoute = async ({ props }) => {
   const { eyebrow, title, subtitle, photo } = props as Card;
-  const [display, sans] = await Promise.all([
-    font('@fontsource/fraunces/files/fraunces-latin-500-normal.woff'),
-    font('@fontsource/inter/files/inter-latin-500-normal.woff'),
+  const [display, sans, sansMed, wordmark] = await Promise.all([
+    font('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff'),
+    font('@fontsource/poppins/files/poppins-latin-400-normal.woff'),
+    font('@fontsource/poppins/files/poppins-latin-500-normal.woff'),
+    readFile(path.join(root, 'public/logo-wordmark.svg')),
   ]);
+  const logoUri = `data:image/svg+xml;base64,${wordmark.toString('base64')}`;
 
   let photoUri: string | undefined;
   try {
@@ -55,20 +58,25 @@ export const GET: APIRoute = async ({ props }) => {
     }
   } catch { photoUri = undefined; }
 
+  // Brand colours from the Instagram badge: navy wordmark, brown ring, warm white.
+  const NAVY = '#1c344c', BROWN = '#8a6249', CREAM = '#faf6f1';
+  const caps = title.length <= 28; // short place names get the Instagram-style spaced capitals
+
   const svg = await satori(
-    h('div', { display: 'flex', width: '100%', height: '100%', background: '#121a2c', color: '#f6f0e6', fontFamily: 'Inter' }, [
-      h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: photoUri ? 640 : 1200, padding: '56px 60px' }, [
-        h('div', { display: 'flex', alignItems: 'center', fontFamily: 'Fraunces', fontSize: 34 }, [
-          h('div', { display: 'flex', width: 34, height: 40, border: '5px solid #f6f0e6', borderLeftWidth: 5, borderRadius: '0 20px 20px 0', marginRight: 16, alignItems: 'center', justifyContent: 'center' },
-            h('div', { width: 10, height: 10, borderRadius: 10, background: '#e0835a' })),
-          'Discoverie',
-        ]),
+    h('div', { display: 'flex', width: '100%', height: '100%', background: CREAM, color: NAVY, fontFamily: 'Poppins' }, [
+      h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: photoUri ? 640 : 1200, padding: '56px 60px', borderLeft: `10px solid ${BROWN}` }, [
+        { type: 'img', props: { src: logoUri, width: 200, height: 42, style: { display: 'flex' } } },
         h('div', { display: 'flex', flexDirection: 'column' }, [
-          h('div', { fontSize: 20, letterSpacing: 4, textTransform: 'uppercase', color: '#e0835a', marginBottom: 18 }, eyebrow),
-          h('div', { fontFamily: 'Fraunces', fontSize: title.length > 30 ? 56 : 68, lineHeight: 1.05 }, title),
-          h('div', { fontSize: 22, lineHeight: 1.45, color: '#c9c2b6', marginTop: 22 }, subtitle.length > 120 ? subtitle.slice(0, 117) + '…' : subtitle),
+          h('div', { fontSize: 19, fontWeight: 500, letterSpacing: 5, textTransform: 'uppercase', color: BROWN, marginBottom: 14 }, eyebrow),
+          h('div', {
+            fontFamily: 'Cormorant Garamond',
+            fontSize: caps ? (title.length > 16 ? 64 : 78) : (title.length > 30 ? 60 : 72),
+            lineHeight: 1.02,
+            ...(caps ? { textTransform: 'uppercase', letterSpacing: 3 } : {}),
+          }, title),
+          h('div', { fontSize: 21, lineHeight: 1.5, color: '#4d5b69', marginTop: 22 }, subtitle.length > 120 ? subtitle.slice(0, 117) + '…' : subtitle),
         ]),
-        h('div', { fontSize: 18, color: '#9aa3b5' }, SITE.instagram.handle),
+        h('div', { fontSize: 18, fontWeight: 500, color: BROWN }, SITE.instagram.handle),
       ]),
       ...(photoUri ? [{ type: 'img', props: { src: photoUri, width: 560, height: 630, style: { objectFit: 'cover' } } }] : []),
     ]) as never,
@@ -76,8 +84,9 @@ export const GET: APIRoute = async ({ props }) => {
       width: 1200,
       height: 630,
       fonts: [
-        { name: 'Fraunces', data: display, weight: 500, style: 'normal' },
-        { name: 'Inter', data: sans, weight: 500, style: 'normal' },
+        { name: 'Cormorant Garamond', data: display, weight: 500, style: 'normal' },
+        { name: 'Poppins', data: sans, weight: 400, style: 'normal' },
+        { name: 'Poppins', data: sansMed, weight: 500, style: 'normal' },
       ],
     },
   );

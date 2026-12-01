@@ -1,5 +1,5 @@
 ---
-import Logo from './Logo.astro';
+import Badge from './Badge.astro';
 import { SITE } from '../config/site';
 import { REGIONS } from '../content.config';
 import { withBase, comingSoon } from '../lib/url';
@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
 <footer class="bg-ink text-sand">
   <div class="container-x grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div class="max-w-sm">
-      <Logo class="h-8 w-auto" />
+      <Badge class="h-28 w-28" />
       <p class="mt-5 font-display text-2xl leading-snug">{SITE.tagline}</p>
       <a href={SITE.instagram.url} rel="noopener" target="_blank" class="mt-6 inline-flex items-center gap-2 text-sand/85 hover:text-white">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
       </a>
     </div>
     <nav aria-label="Regions">
-      <h2 class="eyebrow !text-terracotta-light">Regions</h2>
+      <h2 class="eyebrow !text-brown-light">Regions</h2>
       <ul class="mt-5 space-y-2.5 text-sand/85">
         {Object.entries(REGIONS).map(([key, label]) => (
           <li><a class="link-underline hover:text-white" href={withBase(`/destinations/?region=${key}`)}>{label}</a></li>
@@ -41,13 +41,13 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
     <nav aria-label="Explore">
-      <h2 class="eyebrow !text-terracotta-light">Explore</h2>
+      <h2 class="eyebrow !text-brown-light">Explore</h2>
       <ul class="mt-5 space-y-2.5 text-sand/85">
         {explore.map((l) => <li><a class="link-underline hover:text-white" href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
     <nav aria-label="Travel with us">
-      <h2 class="eyebrow !text-terracotta-light">Travel with us</h2>
+      <h2 class="eyebrow !text-brown-light">Travel with us</h2>
       <ul class="mt-5 space-y-2.5 text-sand/85">
         {agency.map((l) => <li><a class="link-underline hover:text-white" href={l.href}>{l.label}</a></li>)}
       </ul>

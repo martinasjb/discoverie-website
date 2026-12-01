@@ -47,7 +47,7 @@ const destinations = defineCollection({
       imageAlt: z.string(),
       imageCredit: credit.optional(),
       /** Fallback gradient shown when no image is set. */
-      gradient: z.tuple([z.string(), z.string()]).default(['#1d2840', '#b4532a']),
+      gradient: z.tuple([z.string(), z.string()]).default(['#2a4660', '#8a6249']),
       coordinates: z.object({ lat: z.number(), lng: z.number() }),
       bestTime: z.object({ months: z.string(), note: z.string() }),
       highlights: z.array(z.object({ title: z.string(), text: z.string() })).min(2),

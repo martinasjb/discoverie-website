@@ -71,7 +71,7 @@ const jsonLd = [
         </ol>
       </nav>
       <p class="eyebrow mt-6 !text-white/90">{d.country}</p>
-      <h1 class="mt-3 max-w-5xl text-display-xl" transition:name={`title-${entry.id}`}>{d.name}</h1>
+      <h1 class="title-caps mt-3 max-w-5xl text-display-xl" transition:name={`title-${entry.id}`}>{d.name}</h1>
       <p class="mt-5 max-w-2xl text-lg text-white/90 md:text-xl">{d.excerpt}</p>
       <Credit credit={d.imageCredit} class="mt-10 text-white md:absolute md:bottom-6 md:right-[var(--spacing-gutter)] md:mt-0" />
     </div>
@@ -109,7 +109,7 @@ const jsonLd = [
       </section>
 
       <section class="mt-16 rounded-2xl bg-ink p-8 text-sand md:p-10" aria-labelledby="when-title" data-reveal>
-        <p class="eyebrow !text-terracotta-light">Best time to visit</p>
+        <p class="eyebrow !text-brown-light">Best time to visit</p>
         <h2 id="when-title" class="mt-2 text-display-sm">{d.bestTime.months}</h2>
         <p class="mt-4 max-w-2xl text-sand/85">{d.bestTime.note}</p>
       </section>
