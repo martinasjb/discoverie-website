@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoonView from '../components/ComingSoonView.astro';
+import { COMING_SOON } from '../config/site';
+---
+<BaseLayout
+  title="Coming soon"
+  description="This Discoverie feature is coming soon. We're packing our bags — leave your email to hear first when it launches."
+  overlayHeader
+  noindex
+>
+  <ComingSoonView
+    eyebrow="Coming soon"
+    title="Something new is coming soon"
+    message="We're packing our bags… Discoverie is growing from a daily travel series into a full travel agency, and this part of the journey isn't quite ready yet."
+  />
+  <script is:inline type="application/json" id="cs-features" set:html={JSON.stringify(COMING_SOON)} />
+</BaseLayout>
+
+<script>
+  // Adapt the headline to ?feature=… (e.g. /coming-soon/?feature=book-with-us)
+  function initComingSoon() {
+    const data = document.getElementById('cs-features');
+    const title = document.getElementById('cs-title');
+    if (!data || !title) return;
+    const features: Record<string, { title: string; label: string }> = JSON.parse(data.textContent ?? '{}');
+    const key = new URLSearchParams(location.search).get('feature') ?? '';
+    const f = features[key];
+    if (!f) return;
+    title.textContent = f.title;
+    document.getElementById('cs-eyebrow')!.textContent = f.label;
+    document.title = `${f.title} | Discoverie`;
+  }
+  document.addEventListener('astro:page-load', initComingSoon);
+</script>

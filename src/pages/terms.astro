@@ -1,0 +1,15 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../config/site';
+---
+<LegalLayout title="Terms of Use" description="Terms of use for the Discoverie website." updated="1 December 2026">
+  <p>Welcome to Discoverie. By using this website you agree to these terms.</p>
+  <h2>Information only</h2>
+  <p>The content on this site is for inspiration and general information. Opening times, seasons and prices change. Always check official sources before you travel.</p>
+  <h2>Bookings</h2>
+  <p>Discoverie does not take bookings or payments through this website yet. Booking terms will be published here when our travel services launch.</p>
+  <h2>Photography</h2>
+  <p>Photographs are credited to their photographers and used under their licences (for example the Unsplash License). Please don't reuse them without checking the original licence.</p>
+  <h2>Contact</h2>
+  <p>Questions? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalLayout>

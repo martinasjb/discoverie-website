@@ -1,0 +1,35 @@
+---
+/** Shared full-bleed "Coming soon" / 404 view. */
+import Media from './Media.astro';
+import Credit from './Credit.astro';
+import SoonForm from './SoonForm.astro';
+import { PAGE_IMAGES } from '../config/images';
+import { SITE } from '../config/site';
+import { withBase } from '../lib/url';
+
+interface Props { eyebrow: string; title: string; message: string; showForm?: boolean }
+const { eyebrow, title, message, showForm = true } = Astro.props;
+const img = PAGE_IMAGES.comingSoon;
+---
+<section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink text-white">
+  <Media src={img.src} alt={img.alt} priority sizes="100vw" widths={[640, 960, 1280, 1600, 2000, 2400]} class="!absolute inset-0 -z-10" imgClass="animate-kenburns" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-br from-ink/90 via-ink/65 to-ink/30"></div>
+  <div class="container-x py-36">
+    <div class="max-w-2xl">
+      <p class="eyebrow !text-terracotta-light" id="cs-eyebrow">{eyebrow}</p>
+      <h1 class="mt-4 text-display-lg" id="cs-title">{title}</h1>
+      <p class="mt-6 max-w-xl text-lg text-white/90">{message}</p>
+      {showForm && (
+        <div class="mt-9 max-w-lg">
+          <p class="mb-3 text-sm font-medium text-white/90">Be the first to know when it launches:</p>
+          <SoonForm id="notify" tone="dark" success="You're on the list! We'll let you know as soon as it's ready." />
+        </div>
+      )}
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={withBase('/destinations/')} class="btn btn-light">Explore destinations</a>
+        <a href={SITE.instagram.url} rel="noopener" target="_blank" class="btn btn-ghost text-white">Follow on Instagram</a>
+      </div>
+    </div>
+    <Credit credit={img.credit} class="absolute bottom-6 right-[var(--spacing-gutter)] text-white" />
+  </div>
+</section>

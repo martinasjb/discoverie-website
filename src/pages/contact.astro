@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+<BaseLayout title="Contact" description="Get in touch with Discoverie by email or on Instagram at @discoverie_travel.">
+  <section class="container-x grid gap-14 pb-section pt-36 md:pt-44 lg:grid-cols-2 lg:gap-24">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 class="mt-3 text-display-lg">Say hello.</h1>
+      <p class="mt-5 max-w-md text-lg text-fg-muted">Questions, collaborations or a place we should feature? We'd love to hear from you.</p>
+      <ul class="mt-10 space-y-6">
+        <li>
+          <p class="eyebrow !text-fg-muted">Email</p>
+          <a href={`mailto:${SITE.email}`} class="link-underline mt-1 inline-block font-display text-2xl md:text-3xl">{SITE.email}</a>
+        </li>
+        <li>
+          <p class="eyebrow !text-fg-muted">Instagram</p>
+          <a href={SITE.instagram.url} rel="noopener" target="_blank" class="link-underline mt-1 inline-block font-display text-2xl md:text-3xl">{SITE.instagram.handle}</a>
+        </li>
+      </ul>
+    </div>
+
+    <form id="contact-form" class="rounded-3xl border border-border bg-surface p-7 md:p-10" novalidate>
+      <h2 class="text-2xl">Send a message</h2>
+      <div class="mt-6 grid gap-5">
+        <div class="grid gap-1.5">
+          <label for="c-name" class="text-sm font-medium">Name</label>
+          <input id="c-name" name="name" required autocomplete="name" class="field !rounded-xl" />
+        </div>
+        <div class="grid gap-1.5">
+          <label for="c-email" class="text-sm font-medium">Email</label>
+          <input id="c-email" name="email" type="email" required autocomplete="email" class="field !rounded-xl" />
+        </div>
+        <div class="grid gap-1.5">
+          <label for="c-msg" class="text-sm font-medium">Message</label>
+          <textarea id="c-msg" name="message" rows="5" required class="field !rounded-xl"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary justify-self-start">Send message</button>
+        <p id="contact-status" role="status" aria-live="polite" class="min-h-6 text-sm font-medium"></p>
+      </div>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  function initContact() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+    const status = document.getElementById('contact-status')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].find((el) => !el.checkValidity());
+      form.querySelectorAll('input, textarea').forEach((el) => el.removeAttribute('aria-invalid'));
+      if (invalid) {
+        invalid.setAttribute('aria-invalid', 'true');
+        status.textContent = 'Please fill in every field with a valid email address.';
+        invalid.focus();
+        return;
+      }
+      status.textContent = "Thank you! Our contact form is coming soon — for now, please email us or send a DM on Instagram.";
+      form.reset();
+    });
+  }
+  document.addEventListener('astro:page-load', initContact);
+</script>

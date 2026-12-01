@@ -29,7 +29,7 @@ const themeEnum = z.enum(Object.keys(THEMES) as [ThemeKey, ...ThemeKey[]]);
 
 const credit = z.object({
   photographer: z.string(),
-  url: z.string().url(),
+  url: z.url(),
   source: z.enum(['Unsplash', 'Pexels', 'Own photo', 'Placeholder']),
 });
 

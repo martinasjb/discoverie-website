@@ -1,0 +1,149 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Media from '../../components/Media.astro';
+import Credit from '../../components/Credit.astro';
+import DestinationCard from '../../components/DestinationCard.astro';
+import LeafletMap from '../../components/LeafletMap.astro';
+import { REGIONS, THEMES } from '../../content.config';
+import { withBase, comingSoon } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await getCollection('destinations');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+interface Props { entry: CollectionEntry<'destinations'>; all: CollectionEntry<'destinations'>[] }
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+// "More in this region": same region first, then nearest others to always fill 3 slots.
+const dist = (o: CollectionEntry<'destinations'>) =>
+  Math.hypot(o.data.coordinates.lat - d.coordinates.lat, o.data.coordinates.lng - d.coordinates.lng);
+const others = all.filter((o) => o.id !== entry.id);
+const sameRegion = others.filter((o) => o.data.region === d.region).sort((a, b) => dist(a) - dist(b));
+const more = [...sameRegion, ...others.filter((o) => o.data.region !== d.region).sort((a, b) => dist(a) - dist(b))].slice(0, 3);
+
+const url = new URL(withBase(`/destinations/${entry.id}/`), Astro.site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    name: d.name,
+    description: d.excerpt,
+    url,
+    image: new URL(withBase(`/og/${entry.id}.png`), Astro.site).href,
+    touristType: d.themes.map((t) => THEMES[t]),
+    geo: { '@type': 'GeoCoordinates', latitude: d.coordinates.lat, longitude: d.coordinates.lng },
+    address: { '@type': 'PostalAddress', addressCountry: d.country },
+    containedInPlace: { '@type': 'Country', name: d.country },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL(withBase('/'), Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Destinations', item: new URL(withBase('/destinations/'), Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: d.name, item: url },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={`${d.name}, ${d.country}`}
+  description={d.excerpt}
+  ogImage={`/og/${entry.id}.png`}
+  ogImageAlt={d.imageAlt}
+  ogType="article"
+  overlayHeader
+  jsonLd={jsonLd}
+>
+  <section class="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink text-white">
+    <Media src={d.image} alt={d.imageAlt} gradient={d.gradient} priority sizes="100vw" widths={[640, 960, 1280, 1600, 2000, 2400]} class="!absolute inset-0 -z-10" imgClass="animate-kenburns" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/40 via-black/10 to-black/75"></div>
+    <div class="container-x pb-14 pt-36 md:pb-20">
+      <nav aria-label="Breadcrumb" class="text-sm text-white/85">
+        <ol class="flex flex-wrap gap-2">
+          <li><a class="link-underline" href={withBase('/destinations/')}>Destinations</a> <span aria-hidden="true">/</span></li>
+          <li><a class="link-underline" href={withBase(`/destinations/?region=${d.region}`)}>{REGIONS[d.region]}</a> <span aria-hidden="true">/</span></li>
+          <li aria-current="page">{d.name}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow mt-6 !text-white/90">{d.country}</p>
+      <h1 class="mt-3 max-w-5xl text-display-xl" transition:name={`title-${entry.id}`}>{d.name}</h1>
+      <p class="mt-5 max-w-2xl text-lg text-white/90 md:text-xl">{d.excerpt}</p>
+      <Credit credit={d.imageCredit} class="mt-10 text-white md:absolute md:bottom-6 md:right-[var(--spacing-gutter)] md:mt-0" />
+    </div>
+  </section>
+
+  <div class="container-x grid gap-14 py-section lg:grid-cols-[1fr_22rem] lg:gap-20">
+    <article>
+      <dl class="grid grid-cols-2 gap-6 border-b border-border pb-10 md:grid-cols-4">
+        <div><dt class="eyebrow">Country</dt><dd class="mt-2 font-display text-xl">{d.country}</dd></div>
+        <div><dt class="eyebrow">Region</dt><dd class="mt-2 font-display text-xl"><a class="link-underline" href={withBase(`/destinations/?region=${d.region}`)}>{REGIONS[d.region]}</a></dd></div>
+        <div><dt class="eyebrow">Best time</dt><dd class="mt-2 font-display text-xl">{d.bestTime.months}</dd></div>
+        <div>
+          <dt class="eyebrow">Themes</dt>
+          <dd class="mt-2 flex flex-wrap gap-1.5">
+            {d.themes.map((t) => <a href={withBase(`/destinations/?theme=${t}`)} class="rounded-full border border-border px-2.5 py-0.5 text-sm hover:border-fg">{THEMES[t]}</a>)}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="prose-editorial mt-10 max-w-[68ch]" data-reveal>
+        <Content />
+      </div>
+
+      <section class="mt-16" aria-labelledby="see-title">
+        <h2 id="see-title" class="text-display-sm">Things to see</h2>
+        <ol class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+          {d.highlights.map((h, i) => (
+            <li class="bg-surface p-6 md:p-8" data-reveal>
+              <span class="font-display text-sm text-accent">0{i + 1}</span>
+              <h3 class="mt-2 text-xl">{h.title}</h3>
+              <p class="mt-2 text-fg-muted">{h.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="mt-16 rounded-2xl bg-ink p-8 text-sand md:p-10" aria-labelledby="when-title" data-reveal>
+        <p class="eyebrow !text-terracotta-light">Best time to visit</p>
+        <h2 id="when-title" class="mt-2 text-display-sm">{d.bestTime.months}</h2>
+        <p class="mt-4 max-w-2xl text-sand/85">{d.bestTime.note}</p>
+      </section>
+    </article>
+
+    <aside class="space-y-8 lg:sticky lg:top-28 lg:self-start" aria-label={`${d.name} at a glance`}>
+      <div>
+        <h2 class="eyebrow">On the map</h2>
+        <LeafletMap
+          class="mt-3 h-72"
+          label={`Map showing the location of ${d.name}`}
+          zoom={7}
+          pins={[{ lat: d.coordinates.lat, lng: d.coordinates.lng, title: d.name, subtitle: d.country, active: true }]}
+        />
+        <a href={withBase('/map/')} class="link-underline mt-3 inline-block text-sm font-medium">Open the full map →</a>
+      </div>
+      <div class="rounded-2xl border border-border bg-surface p-7">
+        <p class="font-display text-2xl leading-snug">Want to go to {d.name}?</p>
+        <p class="mt-2 text-fg-muted">Tailor-made trips built around places like this are on their way.</p>
+        <div class="mt-5 flex flex-col gap-2.5">
+          <a href={comingSoon('book-with-us')} class="btn btn-primary">Book with us</a>
+          <a href={comingSoon('tailor-made')} class="btn btn-ghost">Plan a tailor-made trip</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bg-surface py-section" aria-labelledby="more-title">
+    <div class="container-x">
+      <p class="eyebrow">{sameRegion.length ? REGIONS[d.region] : 'Keep exploring'}</p>
+      <h2 id="more-title" class="mt-3 text-display-md">More in this region</h2>
+      <div class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {more.map((m) => <DestinationCard entry={m} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

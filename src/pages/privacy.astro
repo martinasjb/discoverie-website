@@ -1,0 +1,14 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../config/site';
+---
+<LegalLayout title="Privacy Policy" description="How Discoverie handles your data." updated="1 December 2026">
+  <p>Discoverie respects your privacy. This website is currently an informational site: it does not use cookies, analytics or tracking, and it has no user accounts.</p>
+  <h2>Forms on this site</h2>
+  <p>Our newsletter, "notify me" and contact forms are not live yet. Anything you type into them stays in your browser and is not sent or stored anywhere.</p>
+  <h2>Maps</h2>
+  <p>Our maps load map tiles from CARTO, built on OpenStreetMap data. When a map is displayed, your browser requests those tiles directly from CARTO's servers, which will see your IP address as part of that request.</p>
+  <h2>Contact</h2>
+  <p>If you email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, we'll use your email only to reply to you.</p>
+  <p>This policy will be updated before we launch booking and account features.</p>
+</LegalLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoonView from '../components/ComingSoonView.astro';
+---
+<BaseLayout title="Page not found" description="This page couldn't be found." overlayHeader noindex>
+  <ComingSoonView
+    eyebrow="Error 404"
+    title="Looks like this place isn't on the map… yet."
+    message="The page you were looking for has wandered off. Maybe it's a hidden gem we haven't discovered — or maybe the link took a wrong turn. Let's get you back on the road."
+    showForm={false}
+  />
+</BaseLayout>

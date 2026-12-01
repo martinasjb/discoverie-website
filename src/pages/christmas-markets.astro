@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Media from '../components/Media.astro';
+import Credit from '../components/Credit.astro';
+import LeafletMap from '../components/LeafletMap.astro';
+import { PAGE_IMAGES } from '../config/images';
+import { withBase, comingSoon } from '../lib/url';
+
+const markets = (await getCollection('markets')).map((m) => m.data).sort((a, b) => a.rank - b.rank);
+const pageUrl = new URL(withBase('/christmas-markets/'), Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Top 20 Christmas Markets in Europe',
+  url: pageUrl,
+  numberOfItems: markets.length,
+  itemListElement: markets.map((m) => ({
+    '@type': 'ListItem',
+    position: m.rank,
+    name: `${m.city} — ${m.market}`,
+    url: `${pageUrl}#market-${m.rank}`,
+  })),
+};
+---
+<BaseLayout
+  title="Top 20 Christmas Markets in Europe"
+  description="Our ranked guide to the 20 best Christmas markets in Europe — from Colmar and Nuremberg to Zagreb, Tallinn and Barcelona — with what to eat and when to go."
+  ogImage="/og/christmas-markets.png"
+  ogType="article"
+  overlayHeader
+  jsonLd={jsonLd}
+>
+  <section class="relative isolate flex min-h-[85svh] items-end overflow-hidden bg-ink text-white">
+    <Media src={PAGE_IMAGES.christmas.src} alt={PAGE_IMAGES.christmas.alt} priority sizes="100vw" widths={[640, 960, 1280, 1600, 2000, 2400]} class="!absolute inset-0 -z-10" imgClass="animate-kenburns" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/50 via-black/20 to-black/80"></div>
+    <div class="container-x pb-14 pt-36 md:pb-20">
+      <p class="eyebrow !text-terracotta-light">The Discoverie guide · Winter edition</p>
+      <h1 class="mt-4 max-w-5xl text-display-xl">The 20 best Christmas markets in Europe</h1>
+      <p class="mt-6 max-w-2xl text-lg text-white/90">Mulled wine, gingerbread and old towns lit up for the season — ranked, from fairy-tale Alsace to the shores of the Mediterranean.</p>
+      <Credit credit={PAGE_IMAGES.christmas.credit} class="mt-10 text-white md:absolute md:bottom-6 md:right-[var(--spacing-gutter)] md:mt-0" />
+    </div>
+  </section>
+
+  <div class="container-x grid gap-14 py-section lg:grid-cols-[16rem_1fr] lg:gap-20">
+    <aside class="lg:sticky lg:top-28 lg:self-start" aria-label="Jump to a market">
+      <h2 class="eyebrow">The ranking</h2>
+      <ol class="mt-4 columns-2 gap-6 text-sm lg:columns-1">
+        {markets.map((m) => (
+          <li class="break-inside-avoid py-1"><a href={`#market-${m.rank}`} class="link-underline"><span class="inline-block w-6 font-display text-accent">{m.rank}</span>{m.city}</a></li>
+        ))}
+      </ol>
+    </aside>
+
+    <div>
+      <p class="max-w-[62ch] text-xl leading-relaxed">
+        Europe's Christmas markets are a centuries-old tradition, and every one has its own personality. We've ranked our twenty favourites for atmosphere, setting and food — and the joy of wandering between the stalls on a cold evening. Most run from late November until Christmas, some into the New Year: always check the official dates before you travel.
+      </p>
+
+      <ol class="mt-14 space-y-0">
+        {markets.map((m) => (
+          <li id={`market-${m.rank}`} class="scroll-mt-28 border-t border-border py-10 md:py-12" data-reveal>
+            <article class="grid gap-4 md:grid-cols-[7rem_1fr] md:gap-8">
+              <p class="font-display text-6xl leading-none text-accent md:text-7xl" aria-label={`Number ${m.rank}`}>{String(m.rank).padStart(2, '0')}</p>
+              <div>
+                <p class="eyebrow !text-fg-muted">{m.country} · {m.season}</p>
+                <h2 class="mt-2 text-display-sm">{m.city}</h2>
+                <p class="mt-1 font-display text-lg italic text-fg-muted">{m.market}</p>
+                <p class="mt-4 max-w-[62ch] text-lg leading-relaxed">{m.description}</p>
+                <p class="mt-4 inline-flex flex-wrap gap-2 rounded-xl bg-surface px-4 py-3 text-sm">
+                  <span class="font-semibold text-accent">Don't miss</span> <span>{m.mustTry}</span>
+                </p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+
+      <section class="mt-10" aria-labelledby="markets-map">
+        <h2 id="markets-map" class="text-display-sm">All 20 on the map</h2>
+        <LeafletMap
+          class="mt-6 h-[28rem]"
+          label="Map of the top 20 Christmas markets in Europe"
+          pins={markets.map((m) => ({ lat: m.coordinates.lat, lng: m.coordinates.lng, title: `${m.rank}. ${m.city}`, subtitle: m.country, href: `#market-${m.rank}` }))}
+        />
+      </section>
+
+      <div class="mt-14 rounded-3xl bg-ink p-8 text-sand md:p-12">
+        <h2 class="text-display-sm">Dreaming of a Christmas market trip?</h2>
+        <p class="mt-3 max-w-xl text-sand/85">Our festive packages are being wrapped up. Be the first to know when they're ready.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={comingSoon('packages')} class="btn btn-primary">See festive packages</a>
+          <a href={comingSoon('gift-cards')} class="btn btn-ghost">Give a gift card</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

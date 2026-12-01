@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Media from '../components/Media.astro';
+import { SITE } from '../config/site';
+import { withBase } from '../lib/url';
+
+const all = await getCollection('destinations');
+const pick = (id: string) => all.find((d) => d.id === id)!;
+const collage = [pick('lauterbrunnen'), pick('madonna-della-corona'), pick('naxos')];
+const countries = new Set(all.map((d) => d.data.country)).size;
+---
+<BaseLayout title="About" description="The Discoverie story: from a daily Instagram series about Europe's hidden gems to a boutique travel agency showing people the Europe beyond the obvious.">
+  <section class="container-x pb-12 pt-36 md:pt-44">
+    <p class="eyebrow">Our story</p>
+    <h1 class="mt-3 max-w-5xl text-display-lg">It started with one place. Then another. Then every day.</h1>
+  </section>
+
+  <section class="container-x grid gap-4 sm:grid-cols-3" aria-hidden="true">
+    {collage.map((d, i) => (
+      <Media src={d.data.image} alt="" gradient={d.data.gradient} sizes="(min-width: 640px) 31vw, 92vw" widths={[400, 640, 900]} class:list={['rounded-2xl', i === 1 ? 'aspect-[3/4] sm:translate-y-10' : 'aspect-[3/4]']} />
+    ))}
+  </section>
+
+  <section class="container-x grid gap-12 py-section md:grid-cols-[1fr_1.4fr] md:gap-20">
+    <div>
+      <p class="eyebrow">From reel to road</p>
+      <h2 class="mt-3 text-display-sm">How Discoverie began</h2>
+    </div>
+    <div class="prose-editorial max-w-[64ch]" data-reveal>
+      <p>Discoverie began as a simple idea on Instagram: share one place in Europe every day. Some would be icons everyone recognises; many more would be the kind of places people scroll past and then stop — a castle hidden in a forest, a church built into a cliff, a valley with seventy-two waterfalls.</p>
+      <p>That series became <strong>Daily Europe</strong>, and the community around {SITE.instagram.handle} kept asking the same questions. Where exactly is that? When should I go? Can you help me plan it?</p>
+      <p>So we're building Discoverie into a travel agency — a small, independent one, focused entirely on Europe. The idea is simple: take the places that inspire you on your feed and turn them into real, well-planned journeys.</p>
+    </div>
+  </section>
+
+  <section class="bg-ink py-section text-sand">
+    <div class="container-x">
+      <p class="eyebrow !text-terracotta-light">Our mission</p>
+      <p class="mt-5 max-w-5xl font-display text-display-md">To show people the Europe beyond the obvious — and make it easy to go and see it for themselves.</p>
+      <dl class="mt-16 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-3">
+        <div><dt class="text-sand/80">Places featured on the site</dt><dd class="mt-1 font-display text-5xl">{all.length}</dd></div>
+        <div><dt class="text-sand/80">Countries so far</dt><dd class="mt-1 font-display text-5xl">{countries}</dd></div>
+        <div><dt class="text-sand/80">New places on Instagram</dt><dd class="mt-1 font-display text-5xl">1 / day</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="container-x py-section">
+    <h2 class="text-display-sm">What we believe</h2>
+    <ul class="mt-10 grid gap-10 md:grid-cols-3">
+      <li data-reveal><h3 class="text-2xl">Curiosity over checklists</h3><p class="mt-3 text-fg-muted">The best memories come from the places you didn't know existed. We look past the famous ten for the next hundred.</p></li>
+      <li data-reveal><h3 class="text-2xl">Honest, local knowledge</h3><p class="mt-3 text-fg-muted">When to go, how to get there and what's genuinely worth it — told straight, without the brochure gloss.</p></li>
+      <li data-reveal><h3 class="text-2xl">Travel that respects places</h3><p class="mt-3 text-fg-muted">Shoulder seasons, slower routes and small towns. Good for you, and good for the places you visit.</p></li>
+    </ul>
+    <div class="mt-14 flex flex-wrap gap-3">
+      <a href={withBase('/destinations/')} class="btn btn-primary">Explore destinations</a>
+      <a href={SITE.instagram.url} rel="noopener" target="_blank" class="btn btn-ghost">Follow {SITE.instagram.handle}</a>
+    </div>
+  </section>
+</BaseLayout>
