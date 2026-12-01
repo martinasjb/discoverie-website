@@ -1,0 +1,19 @@
+---
+interface Props {
+  credit?: { photographer: string; url: string; source: string; place?: string };
+  class?: string;
+}
+const { credit, class: className = '' } = Astro.props;
+---
+{
+  credit && (
+    <p class:list={['text-[0.7rem] tracking-wide opacity-80', className]}>
+      {credit.place && <span>{credit.place} · </span>}
+      Photo:{' '}
+      <a href={credit.url} class="underline decoration-1 underline-offset-2 hover:opacity-100" rel="noopener" target="_blank">
+        {credit.photographer}
+      </a>{' '}
+      / {credit.source}
+    </p>
+  )
+}

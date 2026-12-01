@@ -4,7 +4,9 @@ country: Romania
 region: southeastern
 themes: [castle, landmark]
 excerpt: A Gothic fortress of pointed towers and drawbridges in the heart of Transylvania — one of the largest castles in Europe.
-imageAlt: Corvin Castle in Hunedoara with its pointed towers and wooden bridge on tall stone pillars
+image: ../../assets/images/destinations/corvin-castle.jpg
+imageAlt: Corvin Castle in Hunedoara with its pointed towers and long entrance bridge on tall stone pillars
+imageCredit: { photographer: Maarten van den Heuvel, url: 'https://unsplash.com/photos/hgMzdz8oRf8', source: Unsplash }
 gradient: ['#231c2b', '#8c3f2e']
 coordinates: { lat: 45.7494, lng: 22.8886 }
 bestTime:

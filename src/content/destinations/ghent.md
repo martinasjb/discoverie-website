@@ -4,7 +4,9 @@ country: Belgium
 region: western
 themes: [city, landmark]
 excerpt: Medieval guildhouses, a moated castle and a world-famous altarpiece — Belgium's most underrated city is also its most alive.
-imageAlt: Gabled medieval guildhouses lining the Graslei canal in Ghent at golden hour
+image: ../../assets/images/destinations/ghent.jpg
+imageAlt: Gabled medieval guildhouses lining the Graslei canal in Ghent
+imageCredit: { photographer: Bogdan Nanescu, url: 'https://unsplash.com/photos/Y3fNgPRcbRM', source: Unsplash }
 gradient: ['#1d2840', '#c48a4a']
 coordinates: { lat: 51.0543, lng: 3.7174 }
 bestTime:

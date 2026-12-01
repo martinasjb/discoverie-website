@@ -1,0 +1,12 @@
+---
+/** Discoverie wordmark: a "D" mark with a sun over the horizon, plus the name set in Fraunces. */
+interface Props { class?: string; title?: string }
+const { class: className = 'h-8 w-auto', title = 'Discoverie' } = Astro.props;
+---
+<svg class={className} viewBox="0 0 212 40" role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+  <title>{title}</title>
+  <path d="M5 4h10a16 16 0 0 1 0 32H5z" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" />
+  <path d="M5 25h20" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="16" cy="19" r="3.6" fill="var(--accent)" />
+  <text x="44" y="29" fill="currentColor" font-family="'Fraunces Variable', Georgia, serif" font-size="27" font-weight="500" letter-spacing="-0.4">Discoverie</text>
+</svg>

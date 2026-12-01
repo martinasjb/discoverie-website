@@ -4,7 +4,9 @@ country: Poland
 region: central
 themes: [landmark, religious]
 excerpt: An underground world of chapels, lakes and chandeliers — all carved from rock salt by seven centuries of miners.
-imageAlt: The underground Chapel of St Kinga in Wieliczka, with salt-crystal chandeliers and carved salt walls
+image: ../../assets/images/destinations/wieliczka-salt-mine.jpg
+imageAlt: A crowned bust of King Casimir the Great carved from rock salt, deep inside the Wieliczka Salt Mine
+imageCredit: { photographer: Noemi Palmieri, url: 'https://unsplash.com/photos/t-WqDiSza1Y', source: Unsplash }
 gradient: ['#3a3226', '#cfa36b']
 coordinates: { lat: 49.9833, lng: 20.0553 }
 bestTime:

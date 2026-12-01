@@ -1,0 +1,62 @@
+---
+/**
+ * Front-end-only email form (newsletter / notify me / contact).
+ * Nothing is sent anywhere: on submit it validates, then shows a friendly message.
+ */
+interface Props {
+  id: string;
+  label?: string;
+  button?: string;
+  success?: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const {
+  id,
+  label = 'Email address',
+  button = 'Notify me',
+  success = "Thank you! Our newsletter is coming soon — we'll be in touch.",
+  tone = 'light',
+  class: className = '',
+} = Astro.props;
+---
+<form class:list={['soon-form', className]} data-success={success} novalidate>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <label for={`${id}-email`} class="sr-only">{label}</label>
+    <input
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="you@example.com"
+      aria-describedby={`${id}-msg`}
+      class:list={['field flex-1', tone === 'dark' && '!border-white/30 !bg-white/10 !text-white placeholder:!text-white/70']}
+    />
+    <button type="submit" class="btn btn-primary shrink-0">{button}</button>
+  </div>
+  <p id={`${id}-msg`} class:list={['mt-3 min-h-6 text-sm font-medium', tone === 'dark' ? 'text-white' : 'text-fg']} role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  function initSoonForms() {
+    document.querySelectorAll<HTMLFormElement>('form.soon-form:not([data-bound])').forEach((form) => {
+      form.dataset.bound = 'true';
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = form.querySelector<HTMLInputElement>('input[type=email]')!;
+        const msg = form.querySelector<HTMLElement>('[role=status]')!;
+        if (!input.checkValidity()) {
+          input.setAttribute('aria-invalid', 'true');
+          msg.textContent = 'Please enter a valid email address.';
+          input.focus();
+          return;
+        }
+        input.removeAttribute('aria-invalid');
+        msg.textContent = form.dataset.success ?? 'Thank you!';
+        form.reset();
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initSoonForms);
+</script>

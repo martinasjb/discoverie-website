@@ -4,7 +4,9 @@ country: Switzerland
 region: western
 themes: [nature, town]
 excerpt: A glacial valley of sheer cliffs and 72 waterfalls beneath the Jungfrau — the Alps at their most dramatic.
-imageAlt: Lauterbrunnen village and church beneath sheer cliffs with Staubbach Falls plunging down
+image: ../../assets/images/destinations/lauterbrunnen.jpg
+imageAlt: Wooden chalets in the Lauterbrunnen valley beneath sheer cliffs with Staubbach Falls plunging down
+imageCredit: { photographer: Tim Trad, url: 'https://unsplash.com/photos/BYPMtjYMEyk', source: Unsplash }
 gradient: ['#18324a', '#7fa7b8']
 coordinates: { lat: 46.5935, lng: 7.9091 }
 bestTime:

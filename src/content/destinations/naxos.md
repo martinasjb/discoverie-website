@@ -4,7 +4,9 @@ country: Greece
 region: southern
 themes: [island, coast, town, landmark]
 excerpt: The greenest of the Cyclades — a giant marble gateway, a Venetian old town, long sandy beaches and mountain villages.
-imageAlt: The ancient marble Portara gateway on Naxos silhouetted against a sunset over the Aegean
+image: ../../assets/images/destinations/naxos.jpg
+imageAlt: The ancient marble Portara gateway on Naxos silhouetted against a sunset sky
+imageCredit: { photographer: Lisa Boonaerts, url: 'https://unsplash.com/photos/LiR_npR12kA', source: Unsplash }
 gradient: ['#123a5c', '#e2a86b']
 coordinates: { lat: 37.1036, lng: 25.3767 }
 bestTime:

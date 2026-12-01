@@ -4,7 +4,9 @@ country: Italy
 region: southern
 themes: [religious, nature, landmark]
 excerpt: A sanctuary built into a sheer cliff face high above the Adige Valley, between Lake Garda and Verona.
-imageAlt: The Santuario Madonna della Corona church built into a vertical rock face above a valley
+image: ../../assets/images/destinations/madonna-della-corona.jpg
+imageAlt: Aerial view of the Santuario Madonna della Corona, a church and bell tower built into a sheer cliff face
+imageCredit: { photographer: Eleonora Gaini, url: 'https://unsplash.com/photos/l9o-3qUlvVY', source: Unsplash }
 gradient: ['#2a2f36', '#b89a72']
 coordinates: { lat: 45.6406, lng: 10.8603 }
 bestTime:

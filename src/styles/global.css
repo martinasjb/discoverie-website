@@ -133,8 +133,7 @@
   .btn-primary { background: var(--color-terracotta); color: #fff; }
   .btn-primary:hover { background: #9a4521; }
   .btn-ghost { border: 1.5px solid currentColor; }
-  .btn-ghost:hover { background: currentColor; }
-  .btn-ghost:hover > * { color: var(--bg); }
+  .btn-ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
   .btn-light { background: #fff; color: var(--color-ink); }
   .link-underline {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;

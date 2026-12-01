@@ -4,7 +4,9 @@ country: Slovakia
 region: central
 themes: [castle, town, landmark]
 excerpt: Slovakia's fairy-tale castle — a medieval fortress reimagined as a romantic Loire château, with a cave hidden beneath it.
-imageAlt: Bojnice Castle's white walls and steep spired roofs set against a blue sky
+image: ../../assets/images/destinations/bojnice-castle.jpg
+imageAlt: Bojnice Castle's pale walls and steep spired roofs reflected in the water below
+imageCredit: { photographer: Martin Katler, url: 'https://unsplash.com/photos/Rxgj0bWvPNA', source: Unsplash }
 gradient: ['#1f2a3a', '#7a8ba3']
 coordinates: { lat: 48.7802, lng: 18.5779 }
 bestTime:

@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+import { REGIONS, THEMES } from '../content.config';
+import { withBase } from '../lib/url';
+
+interface Props {
+  entry: CollectionEntry<'destinations'>;
+  size?: 'default' | 'large';
+  sizes?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+const { entry, size = 'default', sizes = '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw', headingLevel = 'h3' } = Astro.props;
+const d = entry.data;
+const H = headingLevel;
+---
+<article
+  class="group relative"
+  data-reveal
+  data-region={d.region}
+  data-country={d.country}
+  data-themes={d.themes.join(' ')}
+>
+  <a href={withBase(`/destinations/${entry.id}/`)} class="block rounded-2xl focus-visible:outline-offset-4">
+    <Media
+      src={d.image}
+      alt={d.imageAlt}
+      gradient={d.gradient}
+      sizes={sizes}
+      widths={[360, 540, 720, 960, 1200]}
+      class:list={['rounded-2xl', size === 'large' ? 'aspect-[4/5] md:aspect-[3/4]' : 'aspect-[4/5]']}
+      imgClass="transition-transform duration-[1.4s] ease-(--ease-editorial) group-hover:scale-[1.05]"
+    >
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/85">{d.country} · {REGIONS[d.region].replace(' Europe', '')}</p>
+        <H class:list={['mt-1.5 font-display', size === 'large' ? 'text-3xl md:text-4xl' : 'text-2xl md:text-[1.75rem]']} transition:name={`title-${entry.id}`}>{d.name}</H>
+      </div>
+    </Media>
+  </a>
+  <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Themes">
+    {d.themes.map((t) => <li class="rounded-full border border-border px-2.5 py-0.5 text-xs text-fg-muted">{THEMES[t]}</li>)}
+  </ul>
+</article>

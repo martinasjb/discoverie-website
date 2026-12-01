@@ -1,0 +1,83 @@
+---
+/**
+ * Leaflet map island. Leaflet is only downloaded when the map scrolls near the viewport.
+ * Tiles: CARTO basemaps (free, attribution required) built on OpenStreetMap data.
+ */
+interface Pin { lat: number; lng: number; title: string; subtitle?: string; href?: string; active?: boolean }
+interface Props { pins: Pin[]; zoom?: number; center?: [number, number]; class?: string; label: string }
+const { pins, zoom, center, class: className = 'h-80', label } = Astro.props;
+---
+<div
+  class:list={['leaflet-island relative isolate overflow-hidden rounded-2xl border border-border bg-sand-deep', className]}
+  data-pins={JSON.stringify(pins)}
+  data-zoom={zoom}
+  data-center={center ? JSON.stringify(center) : undefined}
+  role="region"
+  aria-label={label}
+>
+  <p class="absolute inset-0 grid place-items-center text-sm text-ink-muted">Loading map…</p>
+</div>
+
+<script>
+  type Pin = { lat: number; lng: number; title: string; subtitle?: string; href?: string; active?: boolean };
+
+  async function mount(el: HTMLElement) {
+    if (el.dataset.ready) return;
+    el.dataset.ready = 'true';
+    const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+    el.innerHTML = '';
+    const pins: Pin[] = JSON.parse(el.dataset.pins ?? '[]');
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+    const dark = document.documentElement.classList.contains('dark');
+    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`, {
+      maxZoom: 18,
+      subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    }).addTo(map);
+
+    const markers = pins.map((p) => {
+      const icon = L.divIcon({
+        className: 'disc-pin' + (p.active ? ' is-active' : ''),
+        html: '<span></span>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+      });
+      const m = L.marker([p.lat, p.lng], { icon, title: p.title, alt: p.title, keyboard: true }).addTo(map);
+      const sub = p.subtitle ? `<span class="disc-pop-sub">${p.subtitle}</span>` : '';
+      const body = p.href ? `<a href="${p.href}" class="disc-pop-title">${p.title} →</a>` : `<strong class="disc-pop-title">${p.title}</strong>`;
+      m.bindPopup(`${sub}${body}`);
+      return m;
+    });
+
+    if (el.dataset.center) map.setView(JSON.parse(el.dataset.center), Number(el.dataset.zoom ?? 6));
+    else if (markers.length === 1) map.setView([pins[0].lat, pins[0].lng], Number(el.dataset.zoom ?? 8));
+    else map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));
+  }
+
+  function initMaps() {
+    const els = document.querySelectorAll<HTMLElement>('.leaflet-island:not([data-ready])');
+    if (!els.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); mount(e.target as HTMLElement); } });
+    }, { rootMargin: '300px' });
+    els.forEach((el) => io.observe(el));
+  }
+  document.addEventListener('astro:page-load', initMaps);
+</script>
+
+<style is:global>
+  .disc-pin span {
+    display: block; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--color-terracotta); border: 3px solid #fff;
+    box-shadow: 0 2px 10px rgba(18, 26, 44, 0.35);
+    transition: transform 0.2s;
+  }
+  .disc-pin:hover span, .disc-pin:focus span, .disc-pin.is-active span { transform: scale(1.25); }
+  .disc-pin.is-active span { background: var(--color-ink); border-color: var(--color-terracotta-light); }
+  .leaflet-container { font-family: var(--font-sans); background: var(--color-sand-deep); }
+  .leaflet-popup-content-wrapper { border-radius: 14px; }
+  .leaflet-popup-content { margin: 12px 16px; }
+  .disc-pop-sub { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: #6b4a2e; }
+  .disc-pop-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--color-ink) !important; text-decoration: none; }
+  .leaflet-control-attribution a { color: #1d4ed8; }
+</style>

@@ -4,7 +4,9 @@ country: Germany
 region: central
 themes: [castle, nature, landmark]
 excerpt: A storybook castle hidden in a forested valley above the Moselle, owned by the same family for more than 850 years.
+image: ../../assets/images/destinations/eltz-castle.jpg
 imageAlt: Eltz Castle's towers and half-timbered turrets rising from a rocky outcrop surrounded by forest
+imageCredit: { photographer: Cederic Vandenberghe, url: 'https://unsplash.com/photos/CDlTJ5oD0BA', source: Unsplash }
 gradient: ['#2b3a2e', '#a46a3c']
 coordinates: { lat: 50.2055, lng: 7.3366 }
 bestTime:
