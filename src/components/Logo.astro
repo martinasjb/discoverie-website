@@ -2,7 +2,7 @@
 /**
  * Discoverie wordmark — traced from the original logo artwork (custom lettering + compass star).
  * Colour follows `currentColor`: brand navy on light backgrounds, white over photos.
- * The compass star twinkles once each time a page loads (skipped if the visitor prefers reduced motion).
+ * The compass star twinkles in (small and flickering, then solid) each time a page loads (skipped if the visitor prefers reduced motion).
  */
 interface Props { class?: string; title?: string }
 const { class: className = 'h-8 w-auto', title = 'Discoverie' } = Astro.props;
@@ -17,14 +17,19 @@ const { class: className = 'h-8 w-auto', title = 'Discoverie' } = Astro.props;
   .logo-star {
     transform-box: fill-box;
     transform-origin: center;
-    animation: logo-twinkle 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    animation: logo-twinkle 2.2s ease-in-out 0.2s both;
   }
+  /* Starts small and faint, flickers a few times while it grows, then settles solid. */
   @keyframes logo-twinkle {
-    0%   { transform: scale(0.2) rotate(-90deg); opacity: 0; }
-    35%  { transform: scale(1.45) rotate(12deg); opacity: 1; }
-    50%  { transform: scale(0.85) rotate(-4deg); opacity: 0.75; }
-    65%  { transform: scale(1.2) rotate(4deg);  opacity: 1; }
-    100% { transform: scale(1) rotate(0deg);    opacity: 1; }
+    0%   { transform: scale(0.35) rotate(-8deg); opacity: 0; }
+    12%  { transform: scale(0.5)  rotate(4deg);  opacity: 0.9; }
+    22%  { transform: scale(0.45) rotate(-3deg); opacity: 0.2; }
+    34%  { transform: scale(0.62) rotate(5deg);  opacity: 1; }
+    44%  { transform: scale(0.56) rotate(-2deg); opacity: 0.3; }
+    57%  { transform: scale(0.76) rotate(3deg);  opacity: 1; }
+    67%  { transform: scale(0.72) rotate(-1deg); opacity: 0.5; }
+    80%  { transform: scale(0.9)  rotate(1deg);  opacity: 1; }
+    100% { transform: scale(1)    rotate(0deg);  opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
     .logo-star { animation: none; }
