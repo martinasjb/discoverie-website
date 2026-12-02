@@ -3,8 +3,7 @@ export const SITE = {
   tagline: 'Discover Europe, one place at a time.',
   description:
     'Discoverie is a European travel brand and boutique travel agency. From our Daily Europe series to hand-picked destinations — discover the Europe beyond the obvious.',
-  // TODO: replace with your real inbox once the domain is set up.
-  email: 'hello@discoverie.com',
+  email: 'discoverie.travel@gmail.com',
   instagram: {
     handle: '@discoverie_travel',
     url: 'https://www.instagram.com/discoverie_travel/',

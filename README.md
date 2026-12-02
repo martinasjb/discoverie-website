@@ -50,6 +50,6 @@ If you leave out `image`, the page shows a gradient placeholder instead. To swap
 
 ## Config
 
-- Email, Instagram and the "coming soon" features are in `src/config/site.ts`. The email is a placeholder; replace it.
+- Email, Instagram and the "coming soon" features are in `src/config/site.ts`. The contact email is set there too.
 - Christmas markets are in `src/content/christmas-markets.json`.
 - Not-yet-live features link to `/coming-soon/?feature=<key>`.
