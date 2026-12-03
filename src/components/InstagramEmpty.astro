@@ -1,0 +1,17 @@
+---
+/** Friendly empty state shown while there are no places on the site yet. */
+import { SITE } from '../config/site';
+
+interface Props { class?: string; headingLevel?: 'h2' | 'h3' }
+const { class: className = '', headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+---
+<div class:list={['rounded-3xl border border-dashed border-border px-6 py-16 text-center md:py-20', className]}>
+  <svg class="mx-auto h-10 w-10 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+  <H class="mt-5 font-display text-3xl md:text-4xl">New places are on their way.</H>
+  <p class="mx-auto mt-3 max-w-md text-lg text-fg-muted">Follow {SITE.instagram.handle} to see them first.</p>
+  <a href={SITE.instagram.url} rel="noopener" target="_blank" class="btn btn-primary mt-7">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+    Follow on Instagram
+  </a>
+</div>

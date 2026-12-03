@@ -1,13 +1,17 @@
 export const SITE = {
   name: 'Discoverie',
-  tagline: 'Discover Europe, one place at a time.',
+  tagline: 'Travel made easy.',
   description:
-    'Discoverie is a European travel brand and boutique travel agency. From our Daily Europe series to hand-picked destinations — discover the Europe beyond the obvious.',
+    'Discoverie is a travel brand and boutique travel agency: a new destination from somewhere in the world every day, and curated itineraries made around you.',
   email: 'discoverie.travel@gmail.com',
   instagram: {
     handle: '@discoverie_travel',
     url: 'https://www.instagram.com/discoverie_travel/',
+    /** Opens a direct-message conversation with the account. */
+    dm: 'https://ig.me/m/discoverie_travel',
   },
+  /** Pre-filled email for itinerary requests. */
+  itineraryEmail: 'mailto:discoverie.travel@gmail.com?subject=Itinerary%20request',
   locale: 'en_GB',
 } as const;
 

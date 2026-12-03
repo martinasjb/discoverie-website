@@ -1,24 +1,30 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Media from '../components/Media.astro';
 import { SITE } from '../config/site';
+import { CONTINENTS } from '../content.config';
 import { withBase } from '../lib/url';
+// General travel photos for the collage (decorative).
+import lauterbrunnen from '../assets/images/destinations/lauterbrunnen.jpg';
+import madonnaDellaCorona from '../assets/images/destinations/madonna-della-corona.jpg';
+import naxos from '../assets/images/destinations/naxos.jpg';
 
-const all = await getCollection('destinations');
-const pick = (id: string) => all.find((d) => d.id === id)!;
-const collage = [pick('lauterbrunnen'), pick('madonna-della-corona'), pick('naxos')];
-const countries = new Set(all.map((d) => d.data.country)).size;
+const collage = [
+  { src: lauterbrunnen, gradient: ['#18324a', '#7fa7b8'] as [string, string] },
+  { src: madonnaDellaCorona, gradient: ['#2a2f36', '#b89a72'] as [string, string] },
+  { src: naxos, gradient: ['#123a5c', '#e2a86b'] as [string, string] },
+];
+const continentCount = Object.keys(CONTINENTS).length;
 ---
-<BaseLayout title="About" description="The Discoverie story: from a daily Instagram series about Europe's hidden gems to a boutique travel agency showing people the Europe beyond the obvious.">
+<BaseLayout title="About" description="The Discoverie story: from a daily Instagram series of hidden gems and icons to a travel brand covering the whole world, with curated itineraries made around you.">
   <section class="container-x pb-12 pt-36 md:pt-44">
     <p class="eyebrow">Our story</p>
     <h1 class="mt-3 max-w-5xl text-display-lg">It started with one place. Then another. Then every day.</h1>
   </section>
 
   <section class="container-x grid gap-4 sm:grid-cols-3" aria-hidden="true">
-    {collage.map((d, i) => (
-      <Media src={d.data.image} alt="" gradient={d.data.gradient} sizes="(min-width: 640px) 31vw, 92vw" widths={[400, 640, 900]} class:list={['rounded-2xl', i === 1 ? 'aspect-[3/4] sm:translate-y-10' : 'aspect-[3/4]']} />
+    {collage.map((p, i) => (
+      <Media src={p.src} alt="" gradient={p.gradient} sizes="(min-width: 640px) 31vw, 92vw" widths={[400, 640, 900]} class:list={['rounded-2xl', i === 1 ? 'aspect-[3/4] sm:translate-y-10' : 'aspect-[3/4]']} />
     ))}
   </section>
 
@@ -28,19 +34,19 @@ const countries = new Set(all.map((d) => d.data.country)).size;
       <h2 class="mt-3 text-display-sm">How Discoverie began</h2>
     </div>
     <div class="prose-editorial max-w-[64ch]" data-reveal>
-      <p>Discoverie began as a simple idea on Instagram: share one place in Europe every day. Some would be icons everyone recognises; many more would be the kind of places people scroll past and then stop — a castle hidden in a forest, a church built into a cliff, a valley with seventy-two waterfalls.</p>
-      <p>That series became <strong>Daily Europe</strong>, and the community around {SITE.instagram.handle} kept asking the same questions. Where exactly is that? When should I go? Can you help me plan it?</p>
-      <p>So we're building Discoverie into a travel agency — a small, independent one, focused entirely on Europe. The idea is simple: take the places that inspire you on your feed and turn them into real, well-planned journeys.</p>
+      <p>Discoverie began as a simple idea on Instagram: share one place every day. Some would be icons everyone recognises; many more would be the kind of places people scroll past and then stop — a castle hidden in a forest, a church built into a cliff, a valley with seventy-two waterfalls.</p>
+      <p>The first places came from Europe, close to home. But the world is a lot bigger than one continent, and so is the list of places we want to show you. Discoverie is growing to cover the whole world, one destination at a time.</p>
+      <p>Along the way, the community around {SITE.instagram.handle} kept asking the same questions. Where exactly is that? When should I go? Can you help me plan it? So now we do: send us a message and we'll plan a day-by-day itinerary made around you.</p>
     </div>
   </section>
 
   <section class="bg-ink py-section text-sand">
     <div class="container-x">
       <p class="eyebrow !text-brown-light">Our mission</p>
-      <p class="mt-5 max-w-5xl font-display text-display-md">To show people the Europe beyond the obvious — and make it easy to go and see it for themselves.</p>
+      <p class="mt-5 max-w-5xl font-display text-display-md">To show people the world beyond the obvious — and make it easy to go and see it for themselves.</p>
       <dl class="mt-16 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-3">
-        <div><dt class="text-sand/80">Places featured on the site</dt><dd class="mt-1 font-display text-5xl">{all.length}</dd></div>
-        <div><dt class="text-sand/80">Countries so far</dt><dd class="mt-1 font-display text-5xl">{countries}</dd></div>
+        <div><dt class="text-sand/80">Where it started</dt><dd class="mt-1 font-display text-5xl">Instagram</dd></div>
+        <div><dt class="text-sand/80">Continents to explore</dt><dd class="mt-1 font-display text-5xl">{continentCount}</dd></div>
         <div><dt class="text-sand/80">New places on Instagram</dt><dd class="mt-1 font-display text-5xl">1 / day</dd></div>
       </dl>
     </div>
@@ -50,11 +56,12 @@ const countries = new Set(all.map((d) => d.data.country)).size;
     <h2 class="text-display-sm">What we believe</h2>
     <ul class="mt-10 grid gap-10 md:grid-cols-3">
       <li data-reveal><h3 class="text-2xl">Curiosity over checklists</h3><p class="mt-3 text-fg-muted">The best memories come from the places you didn't know existed. We look past the famous ten for the next hundred.</p></li>
-      <li data-reveal><h3 class="text-2xl">Honest, local knowledge</h3><p class="mt-3 text-fg-muted">When to go, how to get there and what's genuinely worth it — told straight, without the brochure gloss.</p></li>
+      <li data-reveal><h3 class="text-2xl">Honest, practical advice</h3><p class="mt-3 text-fg-muted">When to go, how to get there and what's genuinely worth it — told straight, without the brochure gloss.</p></li>
       <li data-reveal><h3 class="text-2xl">Travel that respects places</h3><p class="mt-3 text-fg-muted">Shoulder seasons, slower routes and small towns. Good for you, and good for the places you visit.</p></li>
     </ul>
     <div class="mt-14 flex flex-wrap gap-3">
       <a href={withBase('/destinations/')} class="btn btn-primary">Explore destinations</a>
+      <a href={withBase('/itineraries/')} class="btn btn-ghost">Plan my trip</a>
       <a href={SITE.instagram.url} rel="noopener" target="_blank" class="btn btn-ghost">Follow {SITE.instagram.handle}</a>
     </div>
   </section>

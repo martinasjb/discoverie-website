@@ -1,0 +1,21 @@
+---
+/** The three "How it works" steps of the curated itinerary service. */
+interface Props { tone?: 'light' | 'dark'; headingLevel?: 'h2' | 'h3' }
+const { tone = 'light', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+
+const steps = [
+  { title: 'Tell us where and when', text: 'Send us a message with where you want to go, your dates, who you’re travelling with and what you love doing.' },
+  { title: 'We plan your itinerary', text: 'We put together a day-by-day plan made around you: what to see, where to go and how to fit it all in.' },
+  { title: 'You travel', text: 'Pack your bags and enjoy the trip. The planning is done, so all that’s left is to discover.' },
+];
+---
+<ol class:list={['grid gap-px overflow-hidden rounded-2xl border md:grid-cols-3', tone === 'dark' ? 'border-white/15 bg-white/15' : 'border-border bg-border']}>
+  {steps.map((s, i) => (
+    <li class:list={['p-7 md:p-9', tone === 'dark' ? 'bg-ink' : 'bg-surface']} data-reveal>
+      <span class:list={['font-display text-5xl leading-none', tone === 'dark' ? 'text-brown-light' : 'text-accent']}>0{i + 1}</span>
+      <H class="mt-5 text-2xl">{s.title}</H>
+      <p class:list={['mt-3', tone === 'dark' ? 'text-sand/85' : 'text-fg-muted']}>{s.text}</p>
+    </li>
+  ))}
+</ol>

@@ -1,6 +1,6 @@
 /**
  * Build-time Open Graph images (1200×630) rendered with satori → sharp.
- * One per destination, plus "default" and "christmas-markets".
+ * One per place, plus "default", "itineraries", "guides" and "christmas-markets".
  */
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
@@ -19,10 +19,14 @@ export const getStaticPaths = (async () => {
   const destinations = await getCollection('destinations');
   const img = (rel: string) => path.join(root, 'src/assets/images', rel);
   const paths: { params: { slug: string }; props: Card }[] = [
-    { params: { slug: 'default' }, props: { eyebrow: 'Daily Europe', title: SITE.tagline, subtitle: 'Hidden gems and icons from every corner of Europe', photo: img('hero-hallstatt.jpg') } },
+    { params: { slug: 'default' }, props: { eyebrow: 'Discoverie · Est. on Instagram', title: SITE.tagline, subtitle: 'A new destination every day, and travel planning made around you.', photo: img('hero-hallstatt.jpg') } },
+    { params: { slug: 'itineraries' }, props: { eyebrow: 'Curated itineraries', title: 'Your trip, planned around you', subtitle: 'Tell us where and when, and we’ll plan a day-by-day itinerary made for you.', photo: img('destinations/lauterbrunnen.jpg') } },
+    { params: { slug: 'guides' }, props: { eyebrow: 'Discoverie guides', title: 'Guides for your next trip', subtitle: 'Seasonal round-ups, rankings and the practical details.', photo: img('destinations/naxos.jpg') } },
     { params: { slug: 'christmas-markets' }, props: { eyebrow: 'The Discoverie guide', title: 'The 20 best Christmas markets in Europe', subtitle: 'From Colmar to Barcelona, ranked', photo: img('christmas-market-munich.jpg') } },
   ];
+  const reserved = new Set(paths.map((p) => p.params.slug));
   for (const d of destinations) {
+    if (reserved.has(d.id)) throw new Error(`A place can't be called "${d.id}.md": that name is used by a share image. Rename the file.`);
     // Resolve the photo from the `image:` path in the entry's own Markdown file.
     let photo: string | undefined;
     if (d.filePath) {

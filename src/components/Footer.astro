@@ -1,19 +1,19 @@
 ---
 import Badge from './Badge.astro';
 import { SITE } from '../config/site';
-import { REGIONS } from '../content.config';
+import { CONTINENTS } from '../content.config';
 import { withBase, comingSoon } from '../lib/url';
 
 const explore = [
-  { href: withBase('/destinations/'), label: 'All destinations' },
-  { href: withBase('/map/'), label: 'Map of Europe' },
-  { href: withBase('/christmas-markets/'), label: 'Christmas Markets' },
-  { href: withBase('/about/'), label: 'About Discoverie' },
+  { href: withBase('/destinations/'), label: 'Destinations' },
+  { href: withBase('/itineraries/'), label: 'Itineraries' },
+  { href: withBase('/guides/'), label: 'Guides' },
+  { href: withBase('/about/'), label: 'About' },
   { href: withBase('/contact/'), label: 'Contact' },
 ];
 const agency = [
   { href: comingSoon('book-with-us'), label: 'Book with us' },
-  { href: comingSoon('tailor-made'), label: 'Tailor-made trips' },
+  { href: withBase('/itineraries/'), label: 'Curated itineraries' },
   { href: comingSoon('packages'), label: 'Packages & tours' },
   { href: comingSoon('pricing'), label: 'Pricing' },
   { href: comingSoon('gift-cards'), label: 'Gift cards' },
@@ -32,11 +32,11 @@ const year = new Date().getFullYear();
         {SITE.instagram.handle}
       </a>
     </div>
-    <nav aria-label="Regions">
-      <h2 class="eyebrow !text-brown-light">Regions</h2>
+    <nav aria-label="Continents">
+      <h2 class="eyebrow !text-brown-light">Continents</h2>
       <ul class="mt-5 space-y-2.5 text-sand/85">
-        {Object.entries(REGIONS).map(([key, label]) => (
-          <li><a class="link-underline hover:text-white" href={withBase(`/destinations/?region=${key}`)}>{label}</a></li>
+        {Object.entries(CONTINENTS).map(([key, label]) => (
+          <li><a class="link-underline hover:text-white" href={withBase(`/destinations/?continent=${key}`)}>{label}</a></li>
         ))}
       </ul>
     </nav>

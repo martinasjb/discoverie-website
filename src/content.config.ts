@@ -2,29 +2,34 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const REGIONS = {
-  northern: 'Northern Europe',
-  western: 'Western Europe',
-  central: 'Central Europe',
-  southern: 'Southern Europe',
-  southeastern: 'Southeastern Europe',
+export const CONTINENTS = {
+  europe: 'Europe',
+  asia: 'Asia',
+  africa: 'Africa',
+  'north-america': 'North America',
+  'south-america': 'South America',
+  oceania: 'Oceania',
+  antarctica: 'Antarctica',
 } as const;
 
 export const THEMES = {
   castle: 'Castle',
   island: 'Island',
   nature: 'Nature',
+  mountain: 'Mountain',
+  coast: 'Coast',
+  desert: 'Desert',
+  wildlife: 'Wildlife',
   town: 'Town',
   city: 'City',
   religious: 'Religious site',
-  coast: 'Coast',
   landmark: 'Landmark',
 } as const;
 
-export type RegionKey = keyof typeof REGIONS;
+export type ContinentKey = keyof typeof CONTINENTS;
 export type ThemeKey = keyof typeof THEMES;
 
-const regionEnum = z.enum(Object.keys(REGIONS) as [RegionKey, ...RegionKey[]]);
+const continentEnum = z.enum(Object.keys(CONTINENTS) as [ContinentKey, ...ContinentKey[]]);
 const themeEnum = z.enum(Object.keys(THEMES) as [ThemeKey, ...ThemeKey[]]);
 
 const credit = z.object({
@@ -33,27 +38,34 @@ const credit = z.object({
   source: z.enum(['Unsplash', 'Pexels', 'Own photo', 'Placeholder']),
 });
 
+/**
+ * Places live in src/content/places/ — one Markdown file per place.
+ * Files whose name starts with "_" (like _example.md) are ignored.
+ * See src/content/places/_example.md for a commented template.
+ */
 const destinations = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/destinations' }),
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/places' }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
       country: z.string(),
-      region: regionEnum,
-      themes: z.array(themeEnum).min(1),
+      continent: continentEnum,
+      themes: z.array(themeEnum).default([]),
       excerpt: z.string().max(200),
-      /** Path relative to this file, e.g. ../../assets/images/destinations/eltz-castle.jpg */
+      /** Path relative to this file, e.g. ../../assets/images/places/kyoto.jpg */
       image: image().optional(),
-      imageAlt: z.string(),
+      imageAlt: z.string().optional(),
       imageCredit: credit.optional(),
       /** Fallback gradient shown when no image is set. */
       gradient: z.tuple([z.string(), z.string()]).default(['#2a4660', '#8a6249']),
       coordinates: z.object({ lat: z.number(), lng: z.number() }),
-      bestTime: z.object({ months: z.string(), note: z.string() }),
-      highlights: z.array(z.object({ title: z.string(), text: z.string() })).min(2),
+      bestTime: z.object({ months: z.string(), note: z.string().optional() }).optional(),
+      highlights: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
       featured: z.boolean().default(false),
-      /** Date this place appeared in the Daily Europe series (sets order of the weekly strip). */
-      dailyEurope: z.coerce.date().optional(),
+      /** Date this place was posted on Instagram (newest appear first on the home page). */
+      posted: z.coerce.date().optional(),
+      /** Link to the Instagram reel about this place. */
+      instagram: z.url().optional(),
     }),
 });
 

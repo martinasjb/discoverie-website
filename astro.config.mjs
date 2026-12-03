@@ -20,7 +20,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404') && !page.includes('/coming-soon'),
+      filter: (page) =>
+        !page.includes('/404') &&
+        !page.includes('/coming-soon') &&
+        // Redirect pages (old URLs)
+        !['/map/', '/christmas-markets/'].some((p) => new URL(page).pathname === `${base.replace(/\/$/, '')}${p}`),
     }),
   ],
 });

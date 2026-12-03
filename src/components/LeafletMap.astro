@@ -3,7 +3,7 @@
  * Leaflet map island. Leaflet is only downloaded when the map scrolls near the viewport.
  * Tiles: CARTO basemaps (free, attribution required) built on OpenStreetMap data.
  */
-interface Pin { lat: number; lng: number; title: string; subtitle?: string; href?: string; active?: boolean }
+interface Pin { lat: number; lng: number; title: string; subtitle?: string; href?: string; active?: boolean; tags?: Record<string, string> }
 interface Props { pins: Pin[]; zoom?: number; center?: [number, number]; class?: string; label: string }
 const { pins, zoom, center, class: className = 'h-80', label } = Astro.props;
 ---
@@ -19,7 +19,9 @@ const { pins, zoom, center, class: className = 'h-80', label } = Astro.props;
 </div>
 
 <script>
-  type Pin = { lat: number; lng: number; title: string; subtitle?: string; href?: string; active?: boolean };
+  import type { Marker } from 'leaflet';
+
+  type Pin = { lat: number; lng: number; title: string; subtitle?: string; href?: string; active?: boolean; tags?: Record<string, string> };
 
   async function mount(el: HTMLElement) {
     if (el.dataset.ready) return;
@@ -49,9 +51,29 @@ const { pins, zoom, center, class: className = 'h-80', label } = Astro.props;
       return m;
     });
 
-    if (el.dataset.center) map.setView(JSON.parse(el.dataset.center), Number(el.dataset.zoom ?? 6));
-    else if (markers.length === 1) map.setView([pins[0].lat, pins[0].lng], Number(el.dataset.zoom ?? 8));
-    else map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));
+    // Frame the visible markers; with none, show the whole world.
+    const frame = (shown: Marker[]) => {
+      if (el.dataset.center) map.setView(JSON.parse(el.dataset.center), Number(el.dataset.zoom ?? 6));
+      else if (shown.length === 0) map.setView([25, 10], 2);
+      else if (shown.length === 1) map.setView(shown[0].getLatLng(), Number(el.dataset.zoom ?? 8));
+      else map.fitBounds(L.featureGroup(shown).getBounds().pad(0.15));
+    };
+
+    // Optional filtering: set el.dataset.filter to e.g. {"continent":"asia"} (matched against
+    // each pin's `tags`) and dispatch a 'disc:filter' event. Also re-measures the map, so it can
+    // be dispatched after the map is un-hidden.
+    const applyFilter = () => {
+      const f: Record<string, string> = JSON.parse(el.dataset.filter ?? '{}');
+      const shown: Marker[] = [];
+      markers.forEach((m, i) => {
+        const ok = Object.entries(f).every(([k, v]) => !v || pins[i].tags?.[k] === v);
+        if (ok) { m.addTo(map); shown.push(m); } else m.remove();
+      });
+      map.invalidateSize();
+      frame(shown);
+    };
+    el.addEventListener('disc:filter', applyFilter);
+    applyFilter();
   }
 
   function initMaps() {

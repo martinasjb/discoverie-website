@@ -1,0 +1,22 @@
+---
+/** A static redirect page (works on GitHub Pages, which has no server-side redirects). */
+import { withBase } from '../lib/url';
+
+interface Props { to: string }
+const href = withBase(Astro.props.to);
+const canonical = new URL(href, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <script is:inline define:vars={{ href }}>location.replace(href + location.hash);</script>
+  </head>
+  <body>
+    <p>This page has moved: <a href={href}>continue to the new page</a>.</p>
+  </body>
+</html>
